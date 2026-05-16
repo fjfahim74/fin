@@ -1,0 +1,122 @@
+.today-prediction-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  height: 275px !important;
+  max-height: 275px !important;
+  min-height: 275px !important;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.pred-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.pred-icon {
+  font-size: 18px;
+}
+
+.pred-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.pred-main {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.12), rgba(168, 85, 247, 0.08));
+  border-radius: 14px;
+  border: 1px solid rgba(0, 212, 255, 0.15);
+  margin-bottom: 12px;
+  flex-shrink: 0;
+  height: 70px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.pred-icon-large {
+  font-size: 32px;
+  flex-shrink: 0;
+  width: 40px;
+  text-align: center;
+}
+
+.pred-text {
+  flex: 1;
+  min-width: 0;
+  max-height: 60px;
+  overflow: hidden;
+}
+
+.pred-main-text {
+  font-family: 'Outfit', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  line-height: 1.2;
+  height: 20px;
+  overflow: hidden;
+}
+
+.pred-sub-text {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  max-height: 34px;
+  overflow: hidden;
+}
+
+.pred-hours {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+  max-height: 135px;
+  overflow: hidden;
+}
+
+.hour-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 4px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 10px;
+  min-height: 60px;
+}
+
+.hour-time {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.hour-icon {
+  font-size: 22px;
+}
+
+.hour-temp {
+  font-family: 'Outfit', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}

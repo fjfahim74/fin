@@ -1,0 +1,208 @@
+.air-quality-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.air-quality-card:hover {
+  border-color: var(--border-active);
+  transform: translateY(-4px);
+}
+
+.aq-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.aq-title-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.aq-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.aq-index {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.aq-info-btn {
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.aq-info-btn:hover {
+  background: var(--bg-card-hover);
+}
+
+.aq-info-btn svg {
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+}
+
+.aq-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.aq-value-container {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.aq-value {
+  font-family: 'Outfit', sans-serif;
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.aq-unit {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.aq-wind {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wind-compass {
+  width: 36px;
+  height: 36px;
+  background: rgba(0, 212, 255, 0.1);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wind-compass svg {
+  width: 20px;
+  height: 20px;
+  color: var(--accent-primary);
+}
+
+.wind-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wind-dir {
+  font-family: 'Outfit', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.wind-speed {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.aq-indicator {
+  padding: 16px;
+  border-radius: 14px;
+  margin-bottom: 16px;
+}
+
+.indicator-bar {
+  margin-bottom: 10px;
+}
+
+.indicator-track {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.indicator-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.5s ease;
+}
+
+.indicator-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.aqi-level {
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.aqi-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.aq-scale {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.scale-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.scale-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.scale-label {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 768px) {
+  .air-quality-card {
+    padding: 20px;
+  }
+
+  .aq-value {
+    font-size: 44px;
+  }
+
+  .aq-scale {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}

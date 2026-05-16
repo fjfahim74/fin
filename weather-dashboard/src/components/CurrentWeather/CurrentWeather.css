@@ -1,0 +1,250 @@
+.current-weather {
+  position: relative;
+  background: rgba(26, 34, 53, 0.8);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 212, 255, 0.1);
+  border-radius: 24px;
+  padding: 32px;
+  overflow: hidden;
+  animation: scaleIn 0.5s ease-out 0.4s both;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.current-weather::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 212, 255, 0.05) 0%,
+    rgba(168, 85, 247, 0.05) 100%
+  );
+  pointer-events: none;
+}
+
+.weather-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.location-info {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.city-name {
+  font-family: 'Clash Display', 'Inter', sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+.country-code {
+  font-family: 'Satoshi', 'Inter', sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: #00d4ff;
+  background: rgba(0, 212, 255, 0.1);
+  padding: 4px 12px;
+  border-radius: 8px;
+}
+
+.temperature-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.temperature {
+  font-family: 'Clash Display', 'Inter', sans-serif;
+  font-size: 72px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1;
+  background: linear-gradient(135deg, #ffffff 0%, #00d4ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.weather-description {
+  font-family: 'Satoshi', 'Inter', sans-serif;
+  font-size: 18px;
+  color: #94a3b8;
+  text-transform: capitalize;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(10, 15, 28, 0.5);
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 212, 255, 0.1);
+  transition: all 0.3s ease;
+  animation: fadeInUp 0.4s ease-out both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stat-item:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 212, 255, 0.3);
+  box-shadow: 0 8px 24px rgba(0, 212, 255, 0.1);
+}
+
+.stat-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.stat-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-label {
+  font-family: 'Satoshi', 'Inter', sans-serif;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.stat-value {
+  font-family: 'Satoshi', 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.sun-times {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(0, 212, 255, 0.1);
+}
+
+.sun-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.sun-label {
+  font-family: 'Satoshi', 'Inter', sans-serif;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.sun-value {
+  font-family: 'Satoshi', 'Inter', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+@media (max-width: 1024px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .current-weather {
+    padding: 24px;
+  }
+
+  .city-name {
+    font-size: 28px;
+  }
+
+  .country-code {
+    font-size: 14px;
+  }
+
+  .temperature {
+    font-size: 56px;
+  }
+
+  .weather-description {
+    font-size: 16px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .stat-item {
+    padding: 12px;
+  }
+
+  .sun-times {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .current-weather {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .city-name {
+    font-size: 24px;
+  }
+
+  .temperature {
+    font-size: 48px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-item {
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+
+  .sun-times {
+    flex-direction: row;
+    gap: 16px;
+  }
+}

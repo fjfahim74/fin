@@ -1,0 +1,96 @@
+.city-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.bg-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: imageFadeIn 1s ease-out;
+}
+
+@keyframes imageFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.bg-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(10, 14, 23, 0.85) 0%,
+    rgba(10, 14, 23, 0.7) 50%,
+    rgba(10, 14, 23, 0.85) 100%
+  );
+  backdrop-filter: blur(30px);
+}
+
+.bg-credit {
+  position: absolute;
+  bottom: 8px;
+  right: 12px;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.4);
+  z-index: 1;
+}
+
+.bg-credit a {
+  color: rgba(255, 255, 255, 0.5);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.bg-credit a:hover {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Light theme adjustments */
+.theme-light .bg-overlay {
+  background: linear-gradient(
+    135deg,
+    rgba(248, 250, 252, 0.75) 0%,
+    rgba(248, 250, 252, 0.6) 50%,
+    rgba(248, 250, 252, 0.75) 100%
+  );
+}
+
+/* Weather theme adjustments */
+.theme-warm .bg-overlay {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 247, 237, 0.8) 0%,
+    rgba(255, 247, 237, 0.6) 100%
+  );
+}
+
+.theme-cool .bg-overlay {
+  background: linear-gradient(
+    135deg,
+    rgba(241, 245, 249, 0.8) 0%,
+    rgba(241, 245, 249, 0.6) 100%
+  );
+}
+
+.theme-cold .bg-overlay {
+  background: linear-gradient(
+    135deg,
+    rgba(240, 249, 255, 0.8) 0%,
+    rgba(240, 249, 255, 0.6) 100%
+  );
+}

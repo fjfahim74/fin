@@ -1,0 +1,189 @@
+.forecast {
+  background: rgba(26, 34, 53, 0.8);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 212, 255, 0.1);
+  border-radius: 24px;
+  padding: 24px;
+  animation: fadeInUp 0.5s ease-out 0.8s both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.forecast-title {
+  font-family: 'Clash Display', 'Inter', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 20px 0;
+}
+
+.forecast-cards {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.forecast-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  background: rgba(10, 15, 28, 0.5);
+  padding: 20px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 212, 255, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: cardSlideIn 0.4s ease-out both;
+}
+
+@keyframes cardSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.forecast-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 212, 255, 0.3);
+  box-shadow: 0 8px 24px rgba(0, 212, 255, 0.15);
+  background: rgba(10, 15, 28, 0.8);
+}
+
+.forecast-day {
+  font-family: 'Satoshi', 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.forecast-icon {
+  font-size: 36px;
+  animation: iconBounce 3s ease-in-out infinite;
+}
+
+@keyframes iconBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.forecast-temps {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.temp-high {
+  font-family: 'Satoshi', 'Inter', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.temp-low {
+  font-family: 'Satoshi', 'Inter', sans-serif;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.forecast-desc {
+  font-family: 'Satoshi', 'Inter', sans-serif;
+  font-size: 12px;
+  color: #64748b;
+  text-transform: capitalize;
+  text-align: center;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 1024px) {
+  .forecast-cards {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+  }
+
+  .forecast-card {
+    padding: 16px 12px;
+  }
+
+  .forecast-icon {
+    font-size: 28px;
+  }
+
+  .temp-high {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .forecast {
+    padding: 20px;
+  }
+
+  .forecast-cards {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .forecast-card:nth-child(4),
+  .forecast-card:nth-child(5) {
+    display: none;
+  }
+
+  .forecast-title {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .forecast {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .forecast-cards {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+
+  .forecast-card {
+    padding: 12px 6px;
+    border-radius: 12px;
+  }
+
+  .forecast-day {
+    font-size: 10px;
+  }
+
+  .forecast-icon {
+    font-size: 20px;
+  }
+
+  .temp-high {
+    font-size: 12px;
+  }
+
+  .temp-low {
+    font-size: 10px;
+  }
+
+  .forecast-desc {
+    font-size: 9px;
+  }
+}
